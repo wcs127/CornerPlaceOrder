@@ -40,6 +40,24 @@
         const STORAGE_KEYS = {
             apiKey: "corner_gemini_api_key",
             model: "corner_gemini_model",
+            diningDate: "corner_dining_date",
+            diningTime: "corner_dining_time",
+        };
+
+        const getTodayIsoDate = () => {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        };
+
+        const formatIsoDateDisplay = (isoDate) => {
+            if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
+            const [y, m, d] = isoDate.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+            return `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')} (${weekdays[dt.getDay()]})`;
         };
 
         // --- Gemini API Helper ---
@@ -214,6 +232,8 @@
             const [showCartDrawer, setShowCartDrawer] = useState(false);
             const [showCheckoutModal, setShowCheckoutModal] = useState(false);
             const [checkoutText, setCheckoutText] = useState('');
+            const [diningDate, setDiningDate] = useState(() => getTodayIsoDate());
+            const [diningTime, setDiningTime] = useState('12:00');
 
             // 接龍換下一位點餐相關 State
             const [showNextPersonModal, setShowNextPersonModal] = useState(false);
@@ -238,6 +258,12 @@
                 if (storedModel && GEMINI_MODELS.some(m => m.id === storedModel)) {
                     setGeminiModel(storedModel);
                 }
+
+                const storedDiningDate = localStorage.getItem(STORAGE_KEYS.diningDate);
+                if (storedDiningDate !== null) setDiningDate(storedDiningDate);
+
+                const storedDiningTime = localStorage.getItem(STORAGE_KEYS.diningTime);
+                if (storedDiningTime !== null) setDiningTime(storedDiningTime);
             }, []);
 
             useEffect(() => {
@@ -448,12 +474,21 @@
             };
 
             // --- 產生彙整文字 ---
-            const generateSummaryText = () => {
+            const generateSummaryText = (overrideDate, overrideTime) => {
                 const sets = orders.filter(o => o.type === 'set');
                 const singles = orders.filter(o => ['single', 'soup', 'riceNoodle', 'snack', 'drink', 'dessert'].includes(o.type));
                 const bbqs = orders.filter(o => o.type === 'bbq');
 
-                let text = `角地方點餐清單 (${new Date().toLocaleDateString()})\n\n`;
+                const orderDateText = formatIsoDateDisplay(getTodayIsoDate());
+                const useDate = overrideDate !== undefined ? overrideDate : diningDate;
+                const useTime = overrideTime !== undefined ? overrideTime : diningTime;
+                const diningDateText = useDate ? formatIsoDateDisplay(useDate) : '未指定';
+                const diningTimeText = useTime || '未指定';
+
+                let text = `角地方點餐清單\n`;
+                text += `訂餐日期：${orderDateText}\n`;
+                text += `用餐日期：${diningDateText}\n`;
+                text += `用餐時間：${diningTimeText}\n\n`;
 
                 if (sets.length > 0) {
                     text += `套餐：\n`;
@@ -474,6 +509,22 @@
                 
                 // Add AI analysis if exists in modal (optional, but keep simple text only here)
                 return text;
+            };
+
+            const handleDiningDateChange = (nextDate) => {
+                setDiningDate(nextDate);
+                localStorage.setItem(STORAGE_KEYS.diningDate, nextDate);
+                if (showCheckoutModal) {
+                    setCheckoutText(generateSummaryText(nextDate, diningTime));
+                }
+            };
+
+            const handleDiningTimeChange = (nextTime) => {
+                setDiningTime(nextTime);
+                localStorage.setItem(STORAGE_KEYS.diningTime, nextTime);
+                if (showCheckoutModal) {
+                    setCheckoutText(generateSummaryText(diningDate, nextTime));
+                }
             };
 
             const copyToClipboard = (customText) => {
@@ -523,11 +574,8 @@
 
             const downloadOrderTextFile = (customText) => {
                 const text = typeof customText === 'string' ? customText : generateSummaryText();
-                const now = new Date();
-                const y = now.getFullYear();
-                const m = String(now.getMonth() + 1).padStart(2, '0');
-                const d = String(now.getDate()).padStart(2, '0');
-                const fileName = `角地方點餐清單_${y}-${m}-${d}.txt`;
+                const datePart = diningDate ? `用餐${diningDate}` : getTodayIsoDate();
+                const fileName = `角地方點餐清單_${datePart}.txt`;
                 const blob = new Blob(['\uFEFF' + text], { type: 'text/plain;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
@@ -605,7 +653,7 @@
                 <div className="min-h-screen bg-stone-50 font-sans pb-32">
                     {/* 切換點餐者提示 */}
                     {switchToast && (
-                        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-stone-800 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+                        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-stone-800 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 whitespace-nowrap pointer-events-none">
                             <Icons.Users />
                             <span>{switchToast}</span>
                         </div>
@@ -664,6 +712,36 @@
 
                     {/* Main Content */}
                     <main className="max-w-3xl mx-auto p-4 space-y-4">
+                        {/* 訂餐日期與用餐時間設定列 */}
+                        <section className="bg-white rounded-xl border border-stone-200/80 p-3.5 shadow-sm">
+                            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-stone-100">
+                                <span className="text-xs font-bold text-stone-700">訂餐與用餐資訊</span>
+                                <span className="text-xs text-stone-500">
+                                    訂餐日期（系統）：<strong className="text-stone-700">{formatIsoDateDisplay(getTodayIsoDate())}</strong>
+                                </span>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <label className="flex items-center justify-between sm:justify-start gap-2 bg-stone-50 border border-stone-200 rounded-lg px-3 py-2 text-xs">
+                                    <span className="font-bold text-stone-600 whitespace-nowrap">用餐日期</span>
+                                    <input
+                                        type="date"
+                                        value={diningDate}
+                                        onChange={(e) => handleDiningDateChange(e.target.value)}
+                                        className="bg-transparent text-stone-800 font-medium outline-none flex-1 text-right sm:text-left"
+                                    />
+                                </label>
+                                <label className="flex items-center justify-between sm:justify-start gap-2 bg-stone-50 border border-stone-200 rounded-lg px-3 py-2 text-xs">
+                                    <span className="font-bold text-stone-600 whitespace-nowrap">用餐時間</span>
+                                    <input
+                                        type="time"
+                                        value={diningTime}
+                                        onChange={(e) => handleDiningTimeChange(e.target.value)}
+                                        className="bg-transparent text-stone-800 font-medium outline-none flex-1 text-right sm:text-left"
+                                    />
+                                </label>
+                            </div>
+                        </section>
+
                         {activeTab === 'sets' && (
                             <div className="grid gap-3">{MENU_DATA.sets.map(item => <MenuItem key={item.id} item={item} onAdd={() => openSetModal(item)} />)}</div>
                         )}
@@ -898,6 +976,33 @@
                                 <div className="bg-orange-50 border border-orange-100 rounded-xl p-3 mb-3 flex items-center justify-between">
                                     <span className="text-sm font-bold text-stone-700">共 {orders.length} 筆餐點</span>
                                     <span className="text-lg font-bold text-orange-600">總金額 ${orders.reduce((sum, o) => sum + o.price, 0)}</span>
+                                </div>
+
+                                <div className="bg-stone-50 border border-stone-200 rounded-xl p-3 mb-3 space-y-2">
+                                    <div className="flex items-center justify-between text-xs text-stone-600">
+                                        <span className="font-bold">訂餐日期（系統）</span>
+                                        <span className="font-semibold text-stone-800">{formatIsoDateDisplay(getTodayIsoDate())}</span>
+                                    </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <label className="flex items-center justify-between gap-2 bg-white border border-stone-200 rounded-lg px-2.5 py-1.5 text-xs">
+                                            <span className="font-bold text-stone-600 whitespace-nowrap">用餐日期</span>
+                                            <input
+                                                type="date"
+                                                value={diningDate}
+                                                onChange={(e) => handleDiningDateChange(e.target.value)}
+                                                className="bg-transparent text-stone-800 font-medium outline-none flex-1 text-right sm:text-left"
+                                            />
+                                        </label>
+                                        <label className="flex items-center justify-between gap-2 bg-white border border-stone-200 rounded-lg px-2.5 py-1.5 text-xs">
+                                            <span className="font-bold text-stone-600 whitespace-nowrap">用餐時間</span>
+                                            <input
+                                                type="time"
+                                                value={diningTime}
+                                                onChange={(e) => handleDiningTimeChange(e.target.value)}
+                                                className="bg-transparent text-stone-800 font-medium outline-none flex-1 text-right sm:text-left"
+                                            />
+                                        </label>
+                                    </div>
                                 </div>
 
                                 {getPersonSubtotals().length > 0 && (
