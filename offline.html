@@ -839,6 +839,69 @@
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
+        .date-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+        .date-card-soft {
+            background: var(--bg);
+            margin-bottom: 12px;
+            box-shadow: none;
+        }
+        .date-card-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .date-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 540px) {
+            .date-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .date-field {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+        .date-card-soft .date-field {
+            background: var(--card);
+        }
+        .date-field span {
+            font-weight: 700;
+            color: var(--text-sub);
+            white-space: nowrap;
+        }
+        .date-field input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            text-align: right;
+            flex: 1;
+            min-width: 0;
+        }
     </style>
 </head>
 <body>
@@ -857,7 +920,25 @@
             orders: "corner_offline_orders",
             apiKey: "corner_gemini_api_key",
             model: "corner_gemini_model",
+            diningDate: "corner_dining_date",
+            diningTime: "corner_dining_time",
         };
+
+        function getTodayIsoDate() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatIsoDateDisplay(isoDate) {
+            if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
+            const [y, m, d] = isoDate.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+            return `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')} (${weekdays[dt.getDay()]})`;
+        }
 
         const MENU_DATA = {
             sets: [
@@ -975,6 +1056,14 @@
             showCartDrawer: false,
             showCheckoutModal: false,
             checkoutText: '',
+            diningDate: (() => {
+                const v = safeStorage.get(STORAGE_KEYS.diningDate);
+                return v !== null ? v : getTodayIsoDate();
+            })(),
+            diningTime: (() => {
+                const v = safeStorage.get(STORAGE_KEYS.diningTime);
+                return v !== null ? v : '12:00';
+            })(),
             copySuccess: false,
             downloadSuccess: false,
             showNextPersonModal: false,
@@ -1039,7 +1128,14 @@
             const singles = state.orders.filter(o => ['single', 'soup', 'riceNoodle', 'snack', 'drink', 'dessert'].includes(o.type));
             const bbqs = state.orders.filter(o => o.type === 'bbq');
 
-            let text = `角地方點餐清單 (${new Date().toLocaleDateString()})\n\n`;
+            const orderDateText = formatIsoDateDisplay(getTodayIsoDate());
+            const diningDateText = state.diningDate ? formatIsoDateDisplay(state.diningDate) : '未指定';
+            const diningTimeText = state.diningTime || '未指定';
+
+            let text = `角地方點餐清單\n`;
+            text += `訂餐日期：${orderDateText}\n`;
+            text += `用餐日期：${diningDateText}\n`;
+            text += `用餐時間：${diningTimeText}\n\n`;
 
             if (sets.length > 0) {
                 text += `套餐：\n`;
@@ -1090,11 +1186,8 @@
         }
 
         function downloadOrderTextFile(text) {
-            const now = new Date();
-            const y = now.getFullYear();
-            const m = String(now.getMonth() + 1).padStart(2, '0');
-            const d = String(now.getDate()).padStart(2, '0');
-            const fileName = `角地方點餐清單_${y}-${m}-${d}.txt`;
+            const datePart = state.diningDate ? `用餐${state.diningDate}` : getTodayIsoDate();
+            const fileName = `角地方點餐清單_${datePart}.txt`;
             const blob = new Blob(['\uFEFF' + text], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1405,6 +1498,22 @@
                     </header>
 
                     <main class="container main">
+                        <section class="date-card">
+                            <div class="date-card-top">
+                                <strong style="color: var(--text);">訂餐與用餐資訊</strong>
+                                <span>訂餐日期（系統）：<strong style="color: var(--text);">${escapeHtml(formatIsoDateDisplay(getTodayIsoDate()))}</strong></span>
+                            </div>
+                            <div class="date-grid">
+                                <label class="date-field">
+                                    <span>用餐日期</span>
+                                    <input type="date" data-date-input="main" value="${escapeHtml(state.diningDate)}" />
+                                </label>
+                                <label class="date-field">
+                                    <span>用餐時間</span>
+                                    <input type="time" data-time-input="main" value="${escapeHtml(state.diningTime)}" />
+                                </label>
+                            </div>
+                        </section>
                         ${menuHtml}
                     </main>
 
@@ -1596,6 +1705,22 @@
                             <div class="summary-banner">
                                 <span style="font-size: 14px; font-weight: 700;">共 ${state.orders.length} 筆餐點</span>
                                 <span style="font-size: 18px; font-weight: 800; color: var(--orange);">總金額 $${totalAmount}</span>
+                            </div>
+                            <div class="date-card date-card-soft">
+                                <div class="date-card-top">
+                                    <strong style="color: var(--text-sub);">訂餐日期（系統）</strong>
+                                    <strong style="color: var(--text);">${escapeHtml(formatIsoDateDisplay(getTodayIsoDate()))}</strong>
+                                </div>
+                                <div class="date-grid">
+                                    <label class="date-field">
+                                        <span>用餐日期</span>
+                                        <input type="date" data-date-input="checkout" value="${escapeHtml(state.diningDate)}" />
+                                    </label>
+                                    <label class="date-field">
+                                        <span>用餐時間</span>
+                                        <input type="time" data-time-input="checkout" value="${escapeHtml(state.diningTime)}" />
+                                    </label>
+                                </div>
                             </div>
                             ${subtotals.length > 0 ? `
                                 <div class="chips">
@@ -1793,6 +1918,40 @@
             if (checkoutTa) {
                 checkoutTa.addEventListener('input', (e) => { state.checkoutText = e.target.value; });
             }
+
+            const syncDiningInputs = () => {
+                document.querySelectorAll('[data-date-input]').forEach(inp => {
+                    if (inp.value !== state.diningDate) inp.value = state.diningDate;
+                });
+                document.querySelectorAll('[data-time-input]').forEach(inp => {
+                    if (inp.value !== state.diningTime) inp.value = state.diningTime;
+                });
+                if (state.showCheckoutModal) {
+                    state.checkoutText = generateSummaryText();
+                    const ta = document.getElementById('checkout-textarea');
+                    if (ta) ta.value = state.checkoutText;
+                }
+            };
+
+            document.querySelectorAll('[data-date-input]').forEach(inp => {
+                const handler = (e) => {
+                    state.diningDate = e.target.value;
+                    safeStorage.set(STORAGE_KEYS.diningDate, state.diningDate);
+                    syncDiningInputs();
+                };
+                inp.addEventListener('input', handler);
+                inp.addEventListener('change', handler);
+            });
+
+            document.querySelectorAll('[data-time-input]').forEach(inp => {
+                const handler = (e) => {
+                    state.diningTime = e.target.value;
+                    safeStorage.set(STORAGE_KEYS.diningTime, state.diningTime);
+                    syncDiningInputs();
+                };
+                inp.addEventListener('input', handler);
+                inp.addEventListener('change', handler);
+            });
 
             document.querySelectorAll('[data-action]').forEach(el => {
                 el.addEventListener('click', () => {
