@@ -534,6 +534,18 @@
                 }
                 const total = orders.reduce((sum, o) => sum + o.price, 0);
                 text += `\n總金額：$${total}`;
+
+                const personDetails = getPersonSubtotals();
+                if (personDetails.length > 0) {
+                    text += `\n\n--------------------\n個人點餐明細：\n`;
+                    personDetails.forEach(([name, info]) => {
+                        text += `\n【${name}】共 ${info.count} 筆 / 小計 $${info.total}\n`;
+                        info.items.forEach(item => {
+                            const label = item.type === 'set' ? item.description : item.name;
+                            text += `- ${label} $${item.price}\n`;
+                        });
+                    });
+                }
                 
                 // Add AI analysis if exists in modal (optional, but keep simple text only here)
                 return text;
@@ -621,9 +633,10 @@
                 const map = {};
                 orders.forEach(o => {
                     const name = o.userName || '未填姓名';
-                    if (!map[name]) map[name] = { count: 0, total: 0 };
+                    if (!map[name]) map[name] = { count: 0, total: 0, items: [] };
                     map[name].count += 1;
                     map[name].total += o.price;
+                    map[name].items.push(o);
                 });
                 return Object.entries(map);
             };
@@ -1038,12 +1051,26 @@
                                 </div>
 
                                 {getPersonSubtotals().length > 0 && (
-                                    <div className="flex flex-wrap gap-1.5 mb-3">
-                                        {getPersonSubtotals().map(([name, info]) => (
-                                            <span key={name} className="text-xs bg-stone-100 text-stone-700 px-2.5 py-1 rounded-full">
-                                                {name}：{info.count} 筆 ${info.total}
-                                            </span>
-                                        ))}
+                                    <div className="mb-3">
+                                        <div className="text-xs font-bold text-stone-600 mb-1.5">個人點餐明細</div>
+                                        <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
+                                            {getPersonSubtotals().map(([name, info]) => (
+                                                <div key={name} className="bg-stone-50 border border-stone-200 rounded-xl p-2.5 text-xs">
+                                                    <div className="flex items-center justify-between font-bold text-stone-800 pb-1 mb-1 border-b border-stone-200/70">
+                                                        <span>{name}</span>
+                                                        <span className="text-orange-600">共 {info.count} 筆 / 小計 ${info.total}</span>
+                                                    </div>
+                                                    <ul className="space-y-0.5 text-stone-600">
+                                                        {info.items.map(item => (
+                                                            <li key={item.id} className="flex items-start justify-between gap-2">
+                                                                <span>• {item.type === 'set' ? item.description : item.name}</span>
+                                                                <span className="shrink-0 font-medium text-stone-700">${item.price}</span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            ))}
+                                        </div>
                                     </div>
                                 )}
 

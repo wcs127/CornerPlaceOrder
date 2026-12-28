@@ -1116,9 +1116,10 @@
             const map = {};
             state.orders.forEach(o => {
                 const name = o.userName || '未填姓名';
-                if (!map[name]) map[name] = { count: 0, total: 0 };
+                if (!map[name]) map[name] = { count: 0, total: 0, items: [] };
                 map[name].count += 1;
                 map[name].total += o.price;
+                map[name].items.push(o);
             });
             return Object.entries(map);
         }
@@ -1176,6 +1177,18 @@
             }
             const total = state.orders.reduce((sum, o) => sum + o.price, 0);
             text += `\n總金額：$${total}`;
+
+            const personDetails = getPersonSubtotals();
+            if (personDetails.length > 0) {
+                text += `\n\n--------------------\n個人點餐明細：\n`;
+                personDetails.forEach(([name, info]) => {
+                    text += `\n【${name}】共 ${info.count} 筆 / 小計 $${info.total}\n`;
+                    info.items.forEach(item => {
+                        const label = item.type === 'set' ? item.description : item.name;
+                        text += `- ${label} $${item.price}\n`;
+                    });
+                });
+            }
             return text;
         }
 
@@ -1741,10 +1754,26 @@
                                 </div>
                             </div>
                             ${subtotals.length > 0 ? `
-                                <div class="chips">
-                                    ${subtotals.map(([name, info]) => `
-                                        <span class="chip">${escapeHtml(name)}：${info.count} 筆 $${info.total}</span>
-                                    `).join('')}
+                                <div style="margin-bottom: 12px;">
+                                    <div class="option-label" style="font-size: 12px; color: var(--text-sub); margin-bottom: 6px;">個人點餐明細</div>
+                                    <div style="display: flex; flex-direction: column; gap: 8px; max-height: 165px; overflow-y: auto; padding-right: 2px;">
+                                        ${subtotals.map(([name, info]) => `
+                                            <div class="option-box" style="margin-bottom: 0; padding: 10px 12px; font-size: 12px;">
+                                                <div class="row-between" style="font-weight: 700; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--border);">
+                                                    <span>${escapeHtml(name)}</span>
+                                                    <span style="color: var(--orange);">共 ${info.count} 筆 / 小計 $${info.total}</span>
+                                                </div>
+                                                <div style="display: flex; flex-direction: column; gap: 4px; color: var(--text-sub);">
+                                                    ${info.items.map(item => `
+                                                        <div class="row-between" style="gap: 8px; align-items: flex-start;">
+                                                            <span>• ${escapeHtml(item.type === 'set' ? item.description : item.name)}</span>
+                                                            <span style="flex-shrink: 0; font-weight: 600; color: var(--text);">$${item.price}</span>
+                                                        </div>
+                                                    `).join('')}
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
                                 </div>
                             ` : ''}
                             <label class="option-label" for="checkout-textarea" style="font-size: 12px; color: var(--text-sub);">
