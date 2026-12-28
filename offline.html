@@ -942,62 +942,59 @@
 
         const MENU_DATA = {
             sets: [
-                { id: 's1', name: '家傳鹹豬肉', price: 300 },
-                { id: 's2', name: '青花椒雞腿排', price: 320 },
-                { id: 's3', name: '味噌雞腿排', price: 320 },
-                { id: 's4', name: '台醃梅花豬', price: 330 },
-                { id: 's5', name: '豆瓣慢燉紅燒牛腩', price: 350 },
-                { id: 's6', name: '酥炸泰式香檸魚', price: 390 },
-                { id: 's7', name: '酸甜薑醬炸豆包', price: 300, note: '奶素' },
-                { id: 's8', name: '鄧媽蔥油拌麵&雞腿排', price: 350 },
-                { id: 's9', name: '豆瓣紅燒牛腩麵', price: 350 },
+                { id: 's1', name: '家傳鹹豬肉', price: 320 },
+                { id: 's2', name: '味噌雞腿排', price: 320 },
+                { id: 's3', name: '青花椒雞腿排', price: 330 },
+                { id: 's4', name: '臺醃梅花豬', price: 330 },
+                { id: 's5', name: '酸甜薑醬炸豆包', price: 310, note: '奶素' },
+                { id: 's6', name: '豆瓣紅燒牛腩', price: 360 },
+                { id: 's7', name: '酥炸泰式香檸魚', price: 400 },
+                { id: 's8', name: '豆瓣紅燒牛腩麵', price: 360, isNoodle: true, note: '麵食類不附白飯' },
+                { id: 's9', name: '鄧媽雞蔥油拌麵 + 味噌雞腿排', price: 360, isNoodle: true, note: '麵食類不附白飯' },
+                { id: 's10', name: '鄧媽雞蔥油拌麵 + 青花椒雞腿排', price: 360, isNoodle: true, note: '麵食類不附白飯' },
             ],
             soups: [
                 { id: 'soup1', name: '純純的雞湯', price: 120 },
-            ],
-            riceNoodle: [
-                { id: 'rn1', name: '鄧媽雞蔥油乾拌麵', price: 150 },
-                { id: 'rn2', name: '豆瓣紅燒牛腩麵', price: 250 },
-                { id: 'rn3', name: '鄧媽蔥油拌飯', price: 40 },
-                { id: 'rn4', name: '白飯', price: 10 },
+                { id: 'soup2', name: '剝皮辣椒雞湯', price: 150 },
+                { id: 'soup3', name: '藥燉排骨湯', price: 160 },
             ],
             snacks: [
                 { id: 'sn1', name: '青花椒香麻雞翅', price: 160 },
-                { id: 'sn2', name: '我推的脆薯', price: 150 },
-                { id: 'sn3', name: '起司玉米脆片莎莎', price: 80 },
-            ],
-            bbq: [
-                { id: 'bq1', name: '自製烤肉盤(台醃梅花豬)', price: 170 },
-                { id: 'bq2', name: '自製烤肉盤(味噌雞腿排)', price: 170 },
-                { id: 'bq3', name: '自製烤肉盤(家傳鹹豬肉)', price: 170 },
-                { id: 'bq4', name: '自製烤肉盤(青花椒雞腿)', price: 170 },
+                { id: 'sn2', name: '脆脆脆薯', price: 150 },
+                { id: 'sn3', name: '起司條 (6塊/份)', price: 140 },
+                { id: 'sn4', name: '雞塊 (10塊/份)', price: 120 },
             ],
             drinks: [
                 { id: 'd1', name: '順順野放紅茶', price: 50 },
-                { id: 'd2', name: '蘋果汁', price: 70 },
-                { id: 'd3', name: '神仙堂仙草茶', price: 70 },
-                { id: 'd4', name: '仙草凍奶茶', price: 90 },
-                { id: 'd5', name: '純氣泡水', price: 60 },
-                { id: 'd6', name: '風味氣泡飲', price: 100 },
-                { id: 'd7', name: '醃漬檸檬氣泡飲', price: 100 },
-                { id: 'd8', name: '櫻島家鮮奶', price: 80 },
-                { id: 'd9', name: '巧克力可可', price: 90 },
-                { id: 'd10', name: '巧克力歐蕾', price: 90 },
-                { id: 'd11', name: '美式咖啡', price: 100 },
-                { id: 'd12', name: '拿鐵咖啡', price: 120 },
+                { id: 'd2', name: '蘋果汁', price: 70, note: '僅冰飲' },
+                { id: 'd3', name: '神仙堂仙草茶', price: 70, note: '僅冰飲' },
+                { id: 'd4', name: '神仙堂仙草奶茶', price: 80, note: '僅冰飲' },
+                { id: 'd5', name: '神仙堂仙草凍奶茶', price: 90, note: '僅冰飲' },
+                { id: 'd6', name: '鮮乳坊鮮奶', price: 80 },
+                { id: 'd7', name: '巧克力可可', price: 90 },
+                { id: 'd8', name: '巧克力歐蕾', price: 90 },
+                { id: 'd9', name: '美式咖啡', price: 100 },
+                { id: 'd10', name: '拿鐵咖啡', price: 120 },
+                { id: 'd11', name: '純氣泡水', price: 80, note: '僅冰飲' },
+                { id: 'd12', name: '蜜蘋果氣泡飲', price: 100, note: '僅冰飲' },
+                { id: 'd13', name: '醃漬檸檬氣泡飲', price: 100, note: '僅冰飲' },
+                { id: 'd14', name: '大苑子鮮果茶 - 芭樂檸檬', price: 90, note: '僅冰飲' },
+                { id: 'd15', name: '大苑子鮮果茶 - 荔枝玫瑰', price: 90, note: '僅冰飲' },
+                { id: 'd16', name: '大苑子鮮果茶 - 蜂蜜檸檬', price: 90, note: '僅冰飲' },
             ],
             desserts: [
-                { id: 'ds1', name: '小惡魔巴斯克乳酪蛋糕', price: 180 },
+                { id: 'ds1', name: '神仙堂嫩仙草碗', price: 40 },
+                { id: 'ds2', name: '小惡魔巴斯克蛋糕', price: 180 },
+                { id: 'ds3', name: '巧克力布朗尼冰淇淋', price: 180 },
             ]
         };
 
         const TABS = [
             { id: 'sets', label: '做伙呷套餐', icon: 'utensils' },
-            { id: 'soup_rice', label: '湯品/飯麵', icon: 'soup' },
-            { id: 'snacks', label: '炸物/小點', icon: 'chefHat' },
-            { id: 'bbq', label: '烤肉盤', icon: 'chefHat' },
-            { id: 'drinks', label: '冷熱飲', icon: 'coffee' },
-            { id: 'desserts', label: '甜點', icon: 'iceCream' },
+            { id: 'soups', label: '暖暖湯品', icon: 'soup' },
+            { id: 'snacks', label: '鹹鹹的點心', icon: 'chefHat' },
+            { id: 'drinks', label: '飲品', icon: 'coffee' },
+            { id: 'desserts', label: '甜甜的點心', icon: 'iceCream' },
         ];
 
         const MOODS = [
@@ -1052,7 +1049,7 @@
                 try { return JSON.parse(safeStorage.get(STORAGE_KEYS.orders) || '[]'); } catch (e) { return []; }
             })(),
             selectedSet: null,
-            setOptions: { drinkId: 'd1', rice: 'white', dessert: false },
+            setOptions: { drinkId: 'd1', rice: 'white', dessert: 'none' },
             showCartDrawer: false,
             showCheckoutModal: false,
             checkoutText: '',
@@ -1106,9 +1103,12 @@
             if (!state.selectedSet) return 0;
             const drink = MENU_DATA.drinks.find(d => d.id === state.setOptions.drinkId) || MENU_DATA.drinks[0];
             let total = state.selectedSet.price;
-            if (drink.id !== 'd1') total += (drink.price - 20);
-            if (state.setOptions.rice === 'scallion') total += 20;
-            if (state.setOptions.dessert) total += 120;
+            if (drink.id !== 'd1') total += Math.max(0, drink.price - 30);
+            if (!state.selectedSet.isNoodle) {
+                if (state.setOptions.rice === 'scallion') total += 20;
+                else if (state.setOptions.rice === 'beef') total += 35;
+            }
+            if (state.setOptions.dessert === 'basque' || state.setOptions.dessert === 'brownie') total += 120;
             return total;
         }
 
@@ -1206,24 +1206,24 @@
             const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
             const moodHints = {
                 '超級餓！想吃飽': {
-                    pool: MENU_DATA.sets.filter(s => ['s5', 's6', 's8', 's9', 's4'].includes(s.id)),
-                    extra: '推薦升級「蔥油拌飯 (+$20)」更有飽足感！',
+                    pool: MENU_DATA.sets.filter(s => ['s6', 's7', 's8', 's9', 's10', 's4'].includes(s.id)),
+                    extra: '飯類套餐推薦升級「雞蔥油拌飯 (+$20)」或「牛滷飯 (+$35)」更有飽足感！',
                 },
                 '想吃清淡一點': {
-                    pool: [MENU_DATA.sets[6], MENU_DATA.sets[2], MENU_DATA.soups[0]],
+                    pool: [MENU_DATA.sets[4], MENU_DATA.sets[1], MENU_DATA.soups[0], MENU_DATA.soups[1]],
                     extra: '搭配純氣泡水或神仙堂仙草茶，清爽無負擔。',
                 },
                 '心情好想犒賞自己': {
-                    pool: [MENU_DATA.sets[5], MENU_DATA.sets[4], MENU_DATA.sets[1]],
-                    extra: '別忘了加購一塊「小惡魔巴斯克乳酪蛋糕」慶祝好心情！',
+                    pool: [MENU_DATA.sets[6], MENU_DATA.sets[5], MENU_DATA.sets[2]],
+                    extra: '別忘了加購「巴斯克蛋糕 (+$120)」或「布朗尼冰淇淋 (+$120)」慶祝好心情！',
                 },
                 '壓力大想吃炸物': {
                     pool: MENU_DATA.snacks,
-                    extra: '配上一杯「醃漬檸檬氣泡飲」解膩又舒壓！',
+                    extra: '配上一杯「醃漬檸檬氣泡飲」或「大苑子鮮果茶」解膩又舒壓！',
                 },
                 '想吃甜甜的': {
-                    pool: [MENU_DATA.desserts[0]],
-                    extra: '搭配「拿鐵咖啡」或「仙草凍奶茶」就是完美下午茶。',
+                    pool: MENU_DATA.desserts,
+                    extra: '搭配「拿鐵咖啡」或「神仙堂仙草凍奶茶」就是完美下午茶。',
                 },
             };
             const config = moodHints[mood] || {
@@ -1434,21 +1434,10 @@
             let menuHtml = '';
             if (state.activeTab === 'sets') {
                 menuHtml = `<div class="menu-grid">${MENU_DATA.sets.map(i => renderMenuCard(i, 'set')).join('')}</div>`;
-            } else if (state.activeTab === 'soup_rice') {
-                menuHtml = `
-                    <div style="margin-bottom: 20px;">
-                        <h3 class="section-heading">湯品</h3>
-                        <div class="menu-grid">${MENU_DATA.soups.map(i => renderMenuCard(i, 'soup')).join('')}</div>
-                    </div>
-                    <div>
-                        <h3 class="section-heading">飯 &amp; 麵</h3>
-                        <div class="menu-grid">${MENU_DATA.riceNoodle.map(i => renderMenuCard(i, 'riceNoodle')).join('')}</div>
-                    </div>
-                `;
+            } else if (state.activeTab === 'soups') {
+                menuHtml = `<div class="menu-grid">${MENU_DATA.soups.map(i => renderMenuCard(i, 'soup')).join('')}</div>`;
             } else if (state.activeTab === 'snacks') {
                 menuHtml = `<div class="menu-grid">${MENU_DATA.snacks.map(i => renderMenuCard(i, 'snack')).join('')}</div>`;
-            } else if (state.activeTab === 'bbq') {
-                menuHtml = `<div class="menu-grid">${MENU_DATA.bbq.map(i => renderMenuCard(i, 'bbq')).join('')}</div>`;
             } else if (state.activeTab === 'drinks') {
                 menuHtml = `<div class="menu-grid">${MENU_DATA.drinks.map(i => renderMenuCard(i, 'drink')).join('')}</div>`;
             } else if (state.activeTab === 'desserts') {
@@ -1594,33 +1583,39 @@
                         <div class="modal-accent"></div>
                         <button type="button" class="modal-close" data-action="close-set">✕</button>
                         <h2 class="modal-title">${escapeHtml(state.selectedSet.name)}</h2>
-                        <p class="modal-sub" style="margin-bottom: 14px;">基本價格 $${state.selectedSet.price}（含紅茶）</p>
+                        <p class="modal-sub" style="margin-bottom: 14px;">基本價格 $${state.selectedSet.price}（含三格小菜、高麗菜絲、紅茶、仙草凍）</p>
                         <div class="modal-body">
-                            <div class="option-box">
-                                <span class="option-label">主食選擇</span>
-                                <div class="seg-row">
-                                    <button type="button" class="seg-btn ${state.setOptions.rice === 'white' ? 'active' : ''}" data-action="set-rice" data-rice="white">白飯</button>
-                                    <button type="button" class="seg-btn ${state.setOptions.rice === 'scallion' ? 'active' : ''}" data-action="set-rice" data-rice="scallion">蔥油拌飯 (+$20)</button>
+                            ${state.selectedSet.isNoodle ? `
+                                <div class="alert-amber" style="margin-bottom: 12px;">
+                                    <span>麵食類套餐不附白飯</span>
                                 </div>
-                            </div>
+                            ` : `
+                                <div class="option-box">
+                                    <span class="option-label">主食選擇</span>
+                                    <div class="seg-row">
+                                        <button type="button" class="seg-btn ${state.setOptions.rice === 'white' ? 'active' : ''}" data-action="set-rice" data-rice="white">白飯</button>
+                                        <button type="button" class="seg-btn ${state.setOptions.rice === 'scallion' ? 'active' : ''}" data-action="set-rice" data-rice="scallion">雞蔥油拌飯 (+$20)</button>
+                                        <button type="button" class="seg-btn ${state.setOptions.rice === 'beef' ? 'active' : ''}" data-action="set-rice" data-rice="beef">牛滷飯 (+$35)</button>
+                                    </div>
+                                </div>
+                            `}
                             <div class="option-box">
-                                <label class="option-label" for="set-drink">飲料選擇</label>
+                                <label class="option-label" for="set-drink">飲料選擇（換飲品折 $30）</label>
                                 <select id="set-drink" class="select">
                                     ${MENU_DATA.drinks.map(d => `
                                         <option value="${d.id}" ${d.id === state.setOptions.drinkId ? 'selected' : ''}>
-                                            ${escapeHtml(d.name)} ${d.id === 'd1' ? '(附餐)' : `(+$${Math.max(0, d.price - 20)})`}
+                                            ${escapeHtml(d.name)}${d.note ? ` [${escapeHtml(d.note)}]` : ''} ${d.id === 'd1' ? '(附餐)' : `(+$${Math.max(0, d.price - 30)})`}
                                         </option>
                                     `).join('')}
                                 </select>
                             </div>
-                            <div class="option-box switch-row">
-                                <div>
-                                    <div class="option-label" style="margin-bottom: 2px;">加購甜點 (+$120)</div>
-                                    <div style="font-size: 12px; color: var(--text-muted);">巴斯克乳酪蛋糕</div>
+                            <div class="option-box">
+                                <span class="option-label">甜點（原附仙草凍，+$120 可加購）</span>
+                                <div class="seg-row">
+                                    <button type="button" class="seg-btn ${state.setOptions.dessert === 'none' ? 'active' : ''}" data-action="set-dessert" data-dessert="none">附餐仙草凍</button>
+                                    <button type="button" class="seg-btn ${state.setOptions.dessert === 'basque' ? 'active' : ''}" data-action="set-dessert" data-dessert="basque">巴斯克蛋糕 (+$120)</button>
+                                    <button type="button" class="seg-btn ${state.setOptions.dessert === 'brownie' ? 'active' : ''}" data-action="set-dessert" data-dessert="brownie">布朗尼冰淇淋 (+$120)</button>
                                 </div>
-                                <button type="button" class="switch-track ${state.setOptions.dessert ? 'on' : ''}" data-action="toggle-dessert" aria-label="切換加購甜點">
-                                    <span class="switch-thumb"></span>
-                                </button>
                             </div>
                         </div>
                         <div class="divider-top row-between">
@@ -1982,9 +1977,7 @@
                         const map = {
                             set: MENU_DATA.sets,
                             soup: MENU_DATA.soups,
-                            riceNoodle: MENU_DATA.riceNoodle,
                             snack: MENU_DATA.snacks,
-                            bbq: MENU_DATA.bbq,
                             drink: MENU_DATA.drinks,
                             dessert: MENU_DATA.desserts,
                         };
@@ -1992,7 +1985,7 @@
                         if (!item) return;
                         if (type === 'set') {
                             state.selectedSet = item;
-                            state.setOptions = { drinkId: 'd1', rice: 'white', dessert: false };
+                            state.setOptions = { drinkId: 'd1', rice: item.isNoodle ? 'none' : 'white', dessert: 'none' };
                             render();
                         } else {
                             saveOrders([...state.orders, {
@@ -2008,8 +2001,8 @@
                     } else if (action === 'set-rice') {
                         state.setOptions.rice = el.dataset.rice;
                         render();
-                    } else if (action === 'toggle-dessert') {
-                        state.setOptions.dessert = !state.setOptions.dessert;
+                    } else if (action === 'set-dessert') {
+                        state.setOptions.dessert = el.dataset.dessert;
                         render();
                     } else if (action === 'close-set') {
                         state.selectedSet = null;
@@ -2017,9 +2010,13 @@
                     } else if (action === 'confirm-set' && state.selectedSet) {
                         const drink = MENU_DATA.drinks.find(d => d.id === state.setOptions.drinkId) || MENU_DATA.drinks[0];
                         const parts = [state.selectedSet.name];
-                        if (state.setOptions.rice === 'scallion') parts.push('蔥油拌飯');
+                        if (!state.selectedSet.isNoodle) {
+                            if (state.setOptions.rice === 'scallion') parts.push('雞蔥油拌飯');
+                            else if (state.setOptions.rice === 'beef') parts.push('牛滷飯');
+                        }
                         parts.push(drink.id !== 'd1' ? drink.name : '紅茶');
-                        if (state.setOptions.dessert) parts.push('巴斯克蛋糕');
+                        if (state.setOptions.dessert === 'basque') parts.push('加購巴斯克蛋糕');
+                        else if (state.setOptions.dessert === 'brownie') parts.push('加購布朗尼冰淇淋');
                         const total = calculateSetTotal();
                         const name = state.selectedSet.name;
                         state.selectedSet = null;

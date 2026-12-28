@@ -119,52 +119,50 @@
         // --- 菜單資料 (精簡結構以利 Token 傳輸) ---
         const MENU_DATA = {
             sets: [
-                { id: 's1', name: '家傳鹹豬肉', price: 300 },
-                { id: 's2', name: '青花椒雞腿排', price: 320 },
-                { id: 's3', name: '味噌雞腿排', price: 320 },
-                { id: 's4', name: '台醃梅花豬', price: 330 },
-                { id: 's5', name: '豆瓣慢燉紅燒牛腩', price: 350 },
-                { id: 's6', name: '酥炸泰式香檸魚', price: 390 },
-                { id: 's7', name: '酸甜薑醬炸豆包', price: 300, note: '奶素' },
-                { id: 's8', name: '鄧媽蔥油拌麵&雞腿排', price: 350 },
-                { id: 's9', name: '豆瓣紅燒牛腩麵', price: 350 },
+                { id: 's1', name: '家傳鹹豬肉', price: 320 },
+                { id: 's2', name: '味噌雞腿排', price: 320 },
+                { id: 's3', name: '青花椒雞腿排', price: 330 },
+                { id: 's4', name: '臺醃梅花豬', price: 330 },
+                { id: 's5', name: '酸甜薑醬炸豆包', price: 310, note: '奶素' },
+                { id: 's6', name: '豆瓣紅燒牛腩', price: 360 },
+                { id: 's7', name: '酥炸泰式香檸魚', price: 400 },
+                { id: 's8', name: '豆瓣紅燒牛腩麵', price: 360, isNoodle: true, note: '麵食類不附白飯' },
+                { id: 's9', name: '鄧媽雞蔥油拌麵 + 味噌雞腿排', price: 360, isNoodle: true, note: '麵食類不附白飯' },
+                { id: 's10', name: '鄧媽雞蔥油拌麵 + 青花椒雞腿排', price: 360, isNoodle: true, note: '麵食類不附白飯' },
             ],
             soups: [
                 { id: 'soup1', name: '純純的雞湯', price: 120 },
-            ],
-            riceNoodle: [
-                { id: 'rn1', name: '鄧媽雞蔥油乾拌麵', price: 150 },
-                { id: 'rn2', name: '豆瓣紅燒牛腩麵', price: 250 },
-                { id: 'rn3', name: '鄧媽蔥油拌飯', price: 40 },
-                { id: 'rn4', name: '白飯', price: 10 },
+                { id: 'soup2', name: '剝皮辣椒雞湯', price: 150 },
+                { id: 'soup3', name: '藥燉排骨湯', price: 160 },
             ],
             snacks: [
                 { id: 'sn1', name: '青花椒香麻雞翅', price: 160 },
-                { id: 'sn2', name: '我推的脆薯', price: 150 },
-                { id: 'sn3', name: '起司玉米脆片莎莎', price: 80 },
-            ],
-            bbq: [
-                { id: 'bq1', name: '自製烤肉盤(台醃梅花豬)', price: 170 },
-                { id: 'bq2', name: '自製烤肉盤(味噌雞腿排)', price: 170 },
-                { id: 'bq3', name: '自製烤肉盤(家傳鹹豬肉)', price: 170 },
-                { id: 'bq4', name: '自製烤肉盤(青花椒雞腿)', price: 170 },
+                { id: 'sn2', name: '脆脆脆薯', price: 150 },
+                { id: 'sn3', name: '起司條 (6塊/份)', price: 140 },
+                { id: 'sn4', name: '雞塊 (10塊/份)', price: 120 },
             ],
             drinks: [
                 { id: 'd1', name: '順順野放紅茶', price: 50 },
-                { id: 'd2', name: '蘋果汁', price: 70 },
-                { id: 'd3', name: '神仙堂仙草茶', price: 70 },
-                { id: 'd4', name: '仙草凍奶茶', price: 90 },
-                { id: 'd5', name: '純氣泡水', price: 60 },
-                { id: 'd6', name: '風味氣泡飲', price: 100 },
-                { id: 'd7', name: '醃漬檸檬氣泡飲', price: 100 },
-                { id: 'd8', name: '櫻島家鮮奶', price: 80 },
-                { id: 'd9', name: '巧克力可可', price: 90 },
-                { id: 'd10', name: '巧克力歐蕾', price: 90 },
-                { id: 'd11', name: '美式咖啡', price: 100 },
-                { id: 'd12', name: '拿鐵咖啡', price: 120 },
+                { id: 'd2', name: '蘋果汁', price: 70, note: '僅冰飲' },
+                { id: 'd3', name: '神仙堂仙草茶', price: 70, note: '僅冰飲' },
+                { id: 'd4', name: '神仙堂仙草奶茶', price: 80, note: '僅冰飲' },
+                { id: 'd5', name: '神仙堂仙草凍奶茶', price: 90, note: '僅冰飲' },
+                { id: 'd6', name: '鮮乳坊鮮奶', price: 80 },
+                { id: 'd7', name: '巧克力可可', price: 90 },
+                { id: 'd8', name: '巧克力歐蕾', price: 90 },
+                { id: 'd9', name: '美式咖啡', price: 100 },
+                { id: 'd10', name: '拿鐵咖啡', price: 120 },
+                { id: 'd11', name: '純氣泡水', price: 80, note: '僅冰飲' },
+                { id: 'd12', name: '蜜蘋果氣泡飲', price: 100, note: '僅冰飲' },
+                { id: 'd13', name: '醃漬檸檬氣泡飲', price: 100, note: '僅冰飲' },
+                { id: 'd14', name: '大苑子鮮果茶 - 芭樂檸檬', price: 90, note: '僅冰飲' },
+                { id: 'd15', name: '大苑子鮮果茶 - 荔枝玫瑰', price: 90, note: '僅冰飲' },
+                { id: 'd16', name: '大苑子鮮果茶 - 蜂蜜檸檬', price: 90, note: '僅冰飲' },
             ],
             desserts: [
-                { id: 'ds1', name: '小惡魔巴斯克乳酪蛋糕', price: 180 },
+                { id: 'ds1', name: '神仙堂嫩仙草碗', price: 40 },
+                { id: 'ds2', name: '小惡魔巴斯克蛋糕', price: 180 },
+                { id: 'ds3', name: '巧克力布朗尼冰淇淋', price: 180 },
             ]
         };
 
@@ -211,7 +209,7 @@
             const [setOptions, setSetOptions] = useState({
                 drink: MENU_DATA.drinks[0], 
                 rice: 'white', 
-                dessert: false
+                dessert: 'none'
             });
             
             // AI 相關 State
@@ -434,27 +432,34 @@
                 setSelectedSet(item);
                 setSetOptions({
                     drink: MENU_DATA.drinks[0],
-                    rice: 'white',
-                    dessert: false
+                    rice: item.isNoodle ? 'none' : 'white',
+                    dessert: 'none'
                 });
             };
 
             const calculateSetTotal = () => {
                 if (!selectedSet) return 0;
                 let total = selectedSet.price;
-                if (setOptions.drink.id !== 'd1') total += (setOptions.drink.price - 20);
-                if (setOptions.rice === 'scallion') total += 20;
-                if (setOptions.dessert) total += 120;
+                if (setOptions.drink.id !== 'd1') total += Math.max(0, setOptions.drink.price - 30);
+                if (!selectedSet.isNoodle) {
+                    if (setOptions.rice === 'scallion') total += 20;
+                    else if (setOptions.rice === 'beef') total += 35;
+                }
+                if (setOptions.dessert === 'basque' || setOptions.dessert === 'brownie') total += 120;
                 return total;
             };
 
             const handleAddSet = () => {
                 const total = calculateSetTotal();
                 const descriptionParts = [selectedSet.name];
-                if (setOptions.rice === 'scallion') descriptionParts.push('蔥油拌飯');
+                if (!selectedSet.isNoodle) {
+                    if (setOptions.rice === 'scallion') descriptionParts.push('雞蔥油拌飯');
+                    else if (setOptions.rice === 'beef') descriptionParts.push('牛滷飯');
+                }
                 if (setOptions.drink.id !== 'd1') descriptionParts.push(setOptions.drink.name);
                 else descriptionParts.push('紅茶');
-                if (setOptions.dessert) descriptionParts.push('巴斯克蛋糕');
+                if (setOptions.dessert === 'basque') descriptionParts.push('加購巴斯克蛋糕');
+                else if (setOptions.dessert === 'brownie') descriptionParts.push('加購布朗尼冰淇淋');
 
                 submitOrder({
                     type: 'set',
@@ -701,11 +706,10 @@
                             </div>
                             <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
                                 <CategoryButton active={activeTab === 'sets'} onClick={() => setActiveTab('sets')} icon={Icons.Utensils} label="做伙呷套餐" />
-                                <CategoryButton active={activeTab === 'soup_rice'} onClick={() => setActiveTab('soup_rice')} icon={Icons.Soup} label="湯品/飯麵" />
-                                <CategoryButton active={activeTab === 'snacks'} onClick={() => setActiveTab('snacks')} icon={Icons.ChefHat} label="炸物/小點" />
-                                <CategoryButton active={activeTab === 'bbq'} onClick={() => setActiveTab('bbq')} icon={Icons.ChefHat} label="烤肉盤" />
-                                <CategoryButton active={activeTab === 'drinks'} onClick={() => setActiveTab('drinks')} icon={Icons.Coffee} label="冷熱飲" />
-                                <CategoryButton active={activeTab === 'desserts'} onClick={() => setActiveTab('desserts')} icon={Icons.IceCream} label="甜點" />
+                                <CategoryButton active={activeTab === 'soups'} onClick={() => setActiveTab('soups')} icon={Icons.Soup} label="暖暖湯品" />
+                                <CategoryButton active={activeTab === 'snacks'} onClick={() => setActiveTab('snacks')} icon={Icons.ChefHat} label="鹹鹹的點心" />
+                                <CategoryButton active={activeTab === 'drinks'} onClick={() => setActiveTab('drinks')} icon={Icons.Coffee} label="飲品" />
+                                <CategoryButton active={activeTab === 'desserts'} onClick={() => setActiveTab('desserts')} icon={Icons.IceCream} label="甜甜的點心" />
                             </div>
                         </div>
                     </header>
@@ -745,14 +749,8 @@
                         {activeTab === 'sets' && (
                             <div className="grid gap-3">{MENU_DATA.sets.map(item => <MenuItem key={item.id} item={item} onAdd={() => openSetModal(item)} />)}</div>
                         )}
-                        {activeTab === 'soup_rice' && (
-                            <div className="space-y-6">
-                                <div><h3 className="text-sm font-bold text-stone-400 uppercase mb-2 ml-1">湯品</h3><div className="grid gap-3">{MENU_DATA.soups.map(item => <MenuItem key={item.id} item={item} onAdd={(i) => handleAddSimple(i, 'soup')} />)}</div></div>
-                                <div><h3 className="text-sm font-bold text-stone-400 uppercase mb-2 ml-1">飯 & 麵</h3><div className="grid gap-3">{MENU_DATA.riceNoodle.map(item => <MenuItem key={item.id} item={item} onAdd={(i) => handleAddSimple(i, 'riceNoodle')} />)}</div></div>
-                            </div>
-                        )}
+                        {activeTab === 'soups' && <div className="grid gap-3">{MENU_DATA.soups.map(item => <MenuItem key={item.id} item={item} onAdd={(i) => handleAddSimple(i, 'soup')} />)}</div>}
                         {activeTab === 'snacks' && <div className="grid gap-3">{MENU_DATA.snacks.map(item => <MenuItem key={item.id} item={item} onAdd={(i) => handleAddSimple(i, 'snack')} />)}</div>}
-                        {activeTab === 'bbq' && <div className="grid gap-3">{MENU_DATA.bbq.map(item => <MenuItem key={item.id} item={item} onAdd={(i) => handleAddSimple(i, 'bbq')} />)}</div>}
                         {activeTab === 'drinks' && <div className="grid gap-3">{MENU_DATA.drinks.map(item => <MenuItem key={item.id} item={item} onAdd={(i) => handleAddSimple(i, 'drink')} />)}</div>}
                         {activeTab === 'desserts' && <div className="grid gap-3">{MENU_DATA.desserts.map(item => <MenuItem key={item.id} item={item} onAdd={(i) => handleAddSimple(i, 'dessert')} />)}</div>}
                     </main>
@@ -921,24 +919,35 @@
                         <div className="fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-4 backdrop-blur-sm">
                             <div className="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl">
                                 <h2 className="text-xl font-bold mb-1">{selectedSet.name}</h2>
-                                <p className="text-stone-500 mb-4">基本價格 ${selectedSet.price} (含紅茶)</p>
+                                <p className="text-stone-500 text-sm mb-4">基本價格 ${selectedSet.price}（含三格小菜、高麗菜絲、紅茶、仙草凍）</p>
                                 <div className="space-y-4 max-h-[60vh] overflow-y-auto">
-                                    <div className="bg-stone-50 p-3 rounded-lg">
-                                        <label className="text-sm font-bold text-stone-700 block mb-2">主食選擇</label>
-                                        <div className="flex gap-2">
-                                            <button onClick={() => setSetOptions({...setOptions, rice: 'white'})} className={`flex-1 py-2 rounded-md text-sm border ${setOptions.rice === 'white' ? 'bg-white border-orange-500 text-orange-600 ring-1 ring-orange-500' : 'bg-transparent border-stone-200 text-stone-600'}`}>白飯</button>
-                                            <button onClick={() => setSetOptions({...setOptions, rice: 'scallion'})} className={`flex-1 py-2 rounded-md text-sm border ${setOptions.rice === 'scallion' ? 'bg-white border-orange-500 text-orange-600 ring-1 ring-orange-500' : 'bg-transparent border-stone-200 text-stone-600'}`}>蔥油拌飯 (+$20)</button>
+                                    {selectedSet.isNoodle ? (
+                                        <div className="bg-amber-50 border border-amber-200 p-3 rounded-lg text-xs text-amber-800">
+                                            麵食類套餐不附白飯
                                         </div>
-                                    </div>
+                                    ) : (
+                                        <div className="bg-stone-50 p-3 rounded-lg">
+                                            <label className="text-sm font-bold text-stone-700 block mb-2">主食選擇</label>
+                                            <div className="grid grid-cols-3 gap-2">
+                                                <button type="button" onClick={() => setSetOptions({...setOptions, rice: 'white'})} className={`py-2 px-1 rounded-md text-xs sm:text-sm border ${setOptions.rice === 'white' ? 'bg-white border-orange-500 text-orange-600 ring-1 ring-orange-500 font-bold' : 'bg-transparent border-stone-200 text-stone-600'}`}>白飯</button>
+                                                <button type="button" onClick={() => setSetOptions({...setOptions, rice: 'scallion'})} className={`py-2 px-1 rounded-md text-xs sm:text-sm border ${setOptions.rice === 'scallion' ? 'bg-white border-orange-500 text-orange-600 ring-1 ring-orange-500 font-bold' : 'bg-transparent border-stone-200 text-stone-600'}`}>雞蔥油拌飯 (+$20)</button>
+                                                <button type="button" onClick={() => setSetOptions({...setOptions, rice: 'beef'})} className={`py-2 px-1 rounded-md text-xs sm:text-sm border ${setOptions.rice === 'beef' ? 'bg-white border-orange-500 text-orange-600 ring-1 ring-orange-500 font-bold' : 'bg-transparent border-stone-200 text-stone-600'}`}>牛滷飯 (+$35)</button>
+                                            </div>
+                                        </div>
+                                    )}
                                     <div className="bg-stone-50 p-3 rounded-lg">
-                                        <label className="text-sm font-bold text-stone-700 block mb-2">飲料選擇</label>
+                                        <label className="text-sm font-bold text-stone-700 block mb-2">飲料選擇（換飲品折 $30）</label>
                                         <select className="w-full p-2 border border-stone-200 rounded-md bg-white text-stone-700" value={setOptions.drink.id} onChange={(e) => setSetOptions({...setOptions, drink: MENU_DATA.drinks.find(d => d.id === e.target.value)})}>
-                                            {MENU_DATA.drinks.map(d => <option key={d.id} value={d.id}>{d.name} {d.id === 'd1' ? '(附餐)' : `(+${Math.max(0, d.price - 20)})`}</option>)}
+                                            {MENU_DATA.drinks.map(d => <option key={d.id} value={d.id}>{d.name}{d.note ? ` [${d.note}]` : ''} {d.id === 'd1' ? '(附餐)' : `(+$${Math.max(0, d.price - 30)})`}</option>)}
                                         </select>
                                     </div>
-                                    <div className="bg-stone-50 p-3 rounded-lg flex items-center justify-between">
-                                        <div><label className="text-sm font-bold text-stone-700">加購甜點</label><p className="text-xs text-stone-500">巴斯克乳酪蛋糕</p></div>
-                                        <button onClick={() => setSetOptions({...setOptions, dessert: !setOptions.dessert})} className={`w-12 h-6 rounded-full transition-colors relative ${setOptions.dessert ? 'bg-orange-500' : 'bg-stone-300'}`}><div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all ${setOptions.dessert ? 'left-7' : 'left-1'}`} /></button>
+                                    <div className="bg-stone-50 p-3 rounded-lg">
+                                        <label className="text-sm font-bold text-stone-700 block mb-2">甜點（原附仙草凍，+$120 可加購）</label>
+                                        <div className="grid grid-cols-3 gap-2">
+                                            <button type="button" onClick={() => setSetOptions({...setOptions, dessert: 'none'})} className={`py-2 px-1 rounded-md text-xs border ${setOptions.dessert === 'none' ? 'bg-white border-orange-500 text-orange-600 ring-1 ring-orange-500 font-bold' : 'bg-transparent border-stone-200 text-stone-600'}`}>附餐仙草凍</button>
+                                            <button type="button" onClick={() => setSetOptions({...setOptions, dessert: 'basque'})} className={`py-2 px-1 rounded-md text-xs border ${setOptions.dessert === 'basque' ? 'bg-white border-orange-500 text-orange-600 ring-1 ring-orange-500 font-bold' : 'bg-transparent border-stone-200 text-stone-600'}`}>巴斯克蛋糕 (+$120)</button>
+                                            <button type="button" onClick={() => setSetOptions({...setOptions, dessert: 'brownie'})} className={`py-2 px-1 rounded-md text-xs border ${setOptions.dessert === 'brownie' ? 'bg-white border-orange-500 text-orange-600 ring-1 ring-orange-500 font-bold' : 'bg-transparent border-stone-200 text-stone-600'}`}>布朗尼冰淇淋 (+$120)</button>
+                                        </div>
                                     </div>
                                 </div>
                                 <div className="mt-6 flex items-center justify-between pt-4 border-t border-stone-100">
