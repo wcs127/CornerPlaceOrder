@@ -480,8 +480,31 @@
 
             // --- 產生彙整文字 ---
             const generateSummaryText = (overrideDate, overrideTime) => {
-                const sets = orders.filter(o => o.type === 'set');
-                const singles = orders.filter(o => ['single', 'soup', 'riceNoodle', 'snack', 'drink', 'dessert'].includes(o.type));
+                const setOrderMap = new Map(MENU_DATA.sets.map((item, idx) => [item.name, idx]));
+                const sets = orders
+                    .filter(o => o.type === 'set')
+                    .sort((a, b) => {
+                        const idxA = setOrderMap.has(a.name) ? setOrderMap.get(a.name) : Number.MAX_SAFE_INTEGER;
+                        const idxB = setOrderMap.has(b.name) ? setOrderMap.get(b.name) : Number.MAX_SAFE_INTEGER;
+                        if (idxA !== idxB) return idxA - idxB;
+                        return (a.description || '').localeCompare(b.description || '', 'zh-Hant');
+                    });
+
+                const singleOrderList = [
+                    ...MENU_DATA.soups,
+                    ...MENU_DATA.snacks,
+                    ...MENU_DATA.drinks,
+                    ...MENU_DATA.desserts,
+                ];
+                const singleOrderMap = new Map(singleOrderList.map((item, idx) => [item.name, idx]));
+                const singles = orders
+                    .filter(o => ['single', 'soup', 'riceNoodle', 'snack', 'drink', 'dessert'].includes(o.type))
+                    .sort((a, b) => {
+                        const idxA = singleOrderMap.has(a.name) ? singleOrderMap.get(a.name) : Number.MAX_SAFE_INTEGER;
+                        const idxB = singleOrderMap.has(b.name) ? singleOrderMap.get(b.name) : Number.MAX_SAFE_INTEGER;
+                        if (idxA !== idxB) return idxA - idxB;
+                        return (a.name || '').localeCompare(b.name || '', 'zh-Hant');
+                    });
                 const bbqs = orders.filter(o => o.type === 'bbq');
 
                 const orderDateText = formatIsoDateDisplay(getTodayIsoDate());
